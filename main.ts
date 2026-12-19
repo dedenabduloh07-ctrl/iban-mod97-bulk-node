@@ -29,7 +29,8 @@ for (let i = 0; i < 26; i++) {
   VALUE[97 + i] = 10 + i;
 }
 // Powers of ten modulo 97, for combining prefix and suffix remainders.
-const POW10 = [1, 10, 3, 30, 9, 90, 27, 76, 81];
+// Derived rather than hand-tabulated so the values cannot drift from 97.
+const POW10 = Array.from({ length: 9 }, (_, i) => 10 ** i % 97);
 // Every possible answer line, indexed by (first letter, second letter).
 const ANSWERS: string[] = [];
 for (let a = 0; a < 26; a++) {
@@ -100,4 +101,4 @@ function solve(data: Buffer): string {
 const inputName = readdirSync("/input").find((name) => name.endsWith(".in"));
 if (inputName === undefined) throw new Error("no .in file in /input");
 const answers = solve(readFileSync("/input/" + inputName));
-writeFileSync("/output/" + inputName.slice(0, -3) + ".out", answers);
+writeFileSync("/output/" + inputName.replace(/\.in$/, ".out"), answers);
